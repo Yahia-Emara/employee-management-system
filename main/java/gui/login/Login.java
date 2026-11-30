@@ -1,6 +1,7 @@
 package gui.login;
 
 import database.Database;
+import database.DbItem;
 import gui.common;
 import gui.home.Home;
 import javafx.application.Platform;
@@ -13,6 +14,8 @@ import javafx.stage.Stage;
 import user.User;
 
 import javafx.event.ActionEvent;
+
+import java.util.List;
 
 public class Login {
     @FXML
@@ -31,7 +34,16 @@ public class Login {
         String username = usernameField.getText();
         String password = passwordField.getText();
         User user = new User(username, password);
-        if(Database.get().getUsers().contains(user)) {
+        List<DbItem> users = Database.get().getUsers().getItems();
+        boolean logged = false;
+        for(DbItem u : users){
+            User user1 = (User) u;
+            if(user1.equals(user)){
+                logged= true;
+                break;
+            }
+        }
+        if(logged) {
             try {
                 Home.start(e);
             }
