@@ -1,37 +1,247 @@
 classDiagram
-    class Employee {
-        -int id
-        -String fullName
-        -int age
-        -String position
-        
-        +calculateSalary()* int
-    }
+direction BT
+class Database {
+  - Database() 
+  - DbList employees
+  - DbList users
+  - DbList departments
+  - nextId(DbList) int
+  + getUsers() DbList
+  + load() void
+  + getDepartments() DbList
+  + get() Database
+  + save() boolean
+  + getEmployees() DbList
+}
+class DbItem {
+<<Interface>>
+  + getId() int
+  + getName() String
+}
+class DbList {
+  + DbList() 
+  - long serialVersionUID
+  - List~DbItem~ items
+  + toString() String
+  + contains(DbItem) boolean
+  + remove(DbItem) void
+  + getItems() List~DbItem~
+  + setItems(List~DbItem~) void
+  + searchById(String) DbList
+  + getByName(String) DbItem
+  + add(DbItem) void
+  + searchByName(String) DbList
+}
+class Department {
+  + Department(String, DbList) 
+  + Department(String) 
+  - int id
+  - DbList employees
+  - long serialVersionUID
+  - int idCount
+  - String name
+  + getName() String
+  + toString() String
+  + getNumberOfEmployees() int
+  + removeEmployee(DbItem) void
+  + setName(String) void
+  + getEmployees() DbList
+  + setIdCount(int) void
+  + getIdCount() int
+  + getId() int
+  + setEmployees(DbList) void
+}
+class EditEmployee {
+  + EditEmployee() 
+  - TextField hourlyRate
+  - TextField positionField
+  - TextField fullNameField
+  - TextField hoursWorked
+  - GridPane partTimeBox
+  - TextField basicSalaryField
+  - TextField bonusField
+  - Employee employee
+  - GridPane fullTimeBox
+  - TextField ageField
+  - ComboBox~String~ departmentBox
+  - ComboBox~String~ typeBox
+  + setEmployee(DbItem) void
+  - handleBackBtn(ActionEvent) void
+  + initialize() void
+  - handleEditBtn(ActionEvent) void
+  + start(ActionEvent, DbItem) void
+  - findDepartmentById(int) Department?
+}
+class Employee {
+  + Employee(int, String, int, String, Department) 
+  + Employee(String, int, String, Department) 
+  - String fullName
+  - int age
+  - int id
+  - String position
+  - long serialVersionUID
+  - int idCount
+  - Department department
+  + toString() String
+  + setAge(int) void
+  + getId() int
+  + getDepartmentName() String
+  + getPosition() String
+  + setDepartment(Department) void
+  + setIdCount(int) void
+  + getDepartment() Department
+  + getType() String
+  + getName() String
+  + setPosition(String) void
+  + setFullName(String) void
+  + getSalary() int
+  + getAge() int
+  ~ calculateSalary() int
+  + getFullName() String
+}
+class FullTimeEmployee {
+  + FullTimeEmployee(int, String, int, String, Department, int, int) 
+  + FullTimeEmployee(String, int, String, Department, int, int) 
+  - int monthlySalary
+  - long serialVersionUID
+  - int bonus
+  + setMonthlySalary(int) void
+  + getBonus() int
+  + getMonthlySalary() int
+  + getType() String
+  + calculateSalary() int
+  + setBonus(int) void
+  + toString() String
+}
+class Helper {
+  + Helper() 
+  + writeFile(String, Object) boolean
+  + readFile(String) Object?
+}
+class Home {
+  + Home() 
+  + manageDepartments(ActionEvent) void
+  + start(ActionEvent) void
+  + logout(ActionEvent) void
+  + manageEmployee(ActionEvent) void
+}
+class Login {
+  + Login() 
+  - TextField usernameField
+  - TextField passwordField
+  + login(ActionEvent) void
+  + exit(ActionEvent) void
+  + start(ActionEvent) void
+}
+class Main {
+  + Main() 
+  + main(String[]) void
+  + start(Stage) void
+}
+class ManageEmployee {
+  + ManageEmployee() 
+  - TableColumn~DbItem, String~ positionColumn
+  - TableColumn~DbItem, String~ departmentColumn
+  - TextField searchEmployeesField
+  - TableColumn~DbItem, String~ nameColumn
+  - TableColumn~DbItem, Integer~ salaryColumn
+  - TableColumn~DbItem, Integer~ ageColumn
+  - TableColumn~DbItem, String~ typeColumn
+  - TableColumn~DbItem, Integer~ idColumn
+  - TableView~DbItem~ tableView
+  + searchEmployee() void
+  + back(ActionEvent) void
+  + initialize() void
+  + start(ActionEvent) void
+  + edit(ActionEvent) void
+  + add(ActionEvent) void
+  + delete(ActionEvent) void
+}
+class PartTimeEmployee {
+  + PartTimeEmployee(String, int, String, Department, int, int) 
+  + PartTimeEmployee(int, String, int, String, Department, int, int) 
+  - int hourlyPaymentRate
+  - long serialVersionUID
+  - int hoursWorked
+  + getHoursWorked() int
+  + calculateSalary() int
+  + toString() String
+  + setHoursWorked(int) void
+  + setHourlyPaymentRate(int) void
+  + getType() String
+  + getHourlyPaymentRate() int
+}
+class User {
+  + User(String, String) 
+  - int id
+  - String password
+  - String userName
+  - long serialVersionUID
+  - int idCount
+  + getName() String
+  + getId() int
+  + equals(Object) boolean
+}
+class UserList {
+  + UserList() 
+  ~ UserList(List~User~) 
+  - long serialVersionUID
+  - List~User~ users
+  + addUser(User) void
+  + authentication(User) boolean
+  + getUserlist() List~User~
+}
+class addEmployee {
+  + addEmployee() 
+  - ComboBox~String~ typeBox
+  - TextField basicSalaryField
+  - GridPane fullTimeBox
+  - GridPane partTimeBox
+  - TextField positionField
+  - TextField bonusField
+  - TextField hoursWorked
+  - TextField ageField
+  - ComboBox~String~ departmentBox
+  - TextField fullNameField
+  - TextField hourlyRate
+  + start(ActionEvent) void
+  + initialize() void
+  - handleAddBtn(ActionEvent) void
+  - handleClearBtn(ActionEvent) void
+  - handleBackBtn(ActionEvent) void
+}
+class common {
+  + common() 
+  + isNumeric(String) boolean
+  + validateEmployeeFields(String, String, String, String, String) String?
+  + showAlert(String) void
+  + isValidName(String) boolean
+  + showSuccess(String) void
+  + validatePartTime(String, String) String?
+  + showFieldsFor(GridPane, GridPane, String) void
+  + validateFullTime(String, String) String?
+}
+class manageDepartmentsController {
+  + manageDepartmentsController() 
+  - TextField departmentNameField
+  - TableColumn~DbItem, String~ nameColumn
+  - TableColumn~DbItem, Integer~ numberOfEmployeesColumn
+  - TableView~DbItem~ tableView
+  - TableColumn~DbItem, Integer~ idColumn
+  + addDepartment(ActionEvent) void
+  + searchDepartment() void
+  + delete(ActionEvent) void
+  + start(ActionEvent) void
+  + back(ActionEvent) void
+  + editDepartment(ActionEvent) void
+  + initialize() void
+}
 
-    class FullTimeEmployee {
-        -int monthlySalary
-        -int bonus
-
-        +calculateSalary() int
-    }
-    
-    class PartTimeEmployee {
-        -int hourlyPaymentRate
-        -int hoursWorked
-        
-        +calculateSalary() int
-    }
-    
-    class Department {
-        -int id
-        -String name
-    }
-
-    Employee <|-- FullTimeEmployee : extends
-    Employee <|-- PartTimeEmployee : extends
-    Employee "0..*" -- "1" Department : linked to
-    Department <|-- IT : extends
-    Department <|-- HumanResources : extends
-    Department <|-- Finance : extends
-    Department <|-- Marketing : extends
-    Department <|-- Sales : extends
+Department  ..>  DbItem 
+Employee  ..>  DbItem 
+FullTimeEmployee  --|>  Employee 
+PartTimeEmployee  --|>  Employee 
+User  ..>  DbItem 
+Department "1" o-- "0..*" Employee 
+Database *-- DbList
+EditEmployee --> Employee
